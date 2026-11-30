@@ -1,0 +1,62 @@
+.chat-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+  border-inline-end: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-block-end: 1px solid var(--color-line);
+  }
+
+  &__profile-link {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+    border-radius: 12px;
+    transition: opacity var(--duration-fast) var(--ease-out);
+
+    &:hover {
+      opacity: 0.78;
+    }
+
+    .profile {
+      inline-size: 100%;
+    }
+  }
+
+  &__edit {
+    margin-inline-start: auto;
+  }
+
+  &__search {
+    margin: 0;
+    padding: 16px 20px 8px;
+  }
+
+  &__nav {
+    flex: 1;
+    min-block-size: 0;
+    overflow-y: auto;
+    scrollbar-color: var(--color-line) transparent;
+    scrollbar-width: thin;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    padding: 8px 12px 20px;
+    list-style: none;
+  }
+
+  &__item {
+    min-inline-size: 0;
+  }
+}

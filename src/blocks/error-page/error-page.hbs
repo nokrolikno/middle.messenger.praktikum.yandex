@@ -1,0 +1,17 @@
+<main class="error-page{{#if className}} {{className}}{{/if}}">
+  {{#> floating-content className="error-page__card"}}
+    {{> logo className="error-page__logo"}}
+
+    <p class="error-page__code">{{code}}</p>
+    <h1 class="error-page__title">{{title}}</h1>
+    <p class="error-page__description">{{description}}</p>
+
+    <div class="error-page__actions">
+      {{> button className="error-page__action" href=actionHref text=actionText}}
+
+      {{#if secondaryHref}}
+        <a class="error-page__link" href="{{secondaryHref}}">{{secondaryText}}</a>
+      {{/if}}
+    </div>
+  {{/floating-content}}
+</main>

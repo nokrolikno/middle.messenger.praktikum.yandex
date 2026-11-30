@@ -1,0 +1,38 @@
+<section class="chat{{#if className}} {{className}}{{/if}}">
+  <header class="chat__header">
+    <div class="chat__peer">
+      {{> avatar
+        className="chat__avatar"
+        initials=activeChat.initials
+        color=activeChat.color
+        online=activeChat.online
+      }}
+
+      <div class="chat__peer-info">
+        <h1 class="chat__peer-name">{{activeChat.name}}</h1>
+        <p class="chat__peer-status">{{activeChat.status}}</p>
+      </div>
+    </div>
+
+    <div class="chat__actions">
+      {{> icon-button className="chat__action" icon="search" label="Поиск в чате"}}
+      {{> icon-button className="chat__action" icon="more" label="Действия с чатом"}}
+    </div>
+  </header>
+
+  <div class="chat__body">
+    <div class="chat__date">
+      <span class="chat__date-label">Сегодня</span>
+    </div>
+
+    <ul class="chat__messages">
+      {{#each messages}}
+        <li class="chat__message">
+          {{> message}}
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+
+  {{> composer className="chat__composer"}}
+</section>

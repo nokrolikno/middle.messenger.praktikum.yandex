@@ -1,0 +1,8 @@
+<div class="messenger">
+  {{> chat-sidebar className="messenger__sidebar" currentUser=currentUser chats=chats}}
+
+  <main class="messenger__main">
+    {{> profile-edit id="profile" user=currentUser}}
+    {{> chat activeChat=activeChat messages=messages}}
+  </main>
+</div>

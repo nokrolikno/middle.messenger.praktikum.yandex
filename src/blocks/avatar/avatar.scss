@@ -1,0 +1,109 @@
+.avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  user-select: none;
+
+  &__image {
+    inline-size: 100%;
+    block-size: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__online {
+    position: absolute;
+    inset-block-end: 1px;
+    inset-inline-end: 1px;
+    inline-size: 11px;
+    block-size: 11px;
+    border: 2px solid var(--color-surface);
+    border-radius: 50%;
+    background-color: var(--color-success);
+  }
+
+  &--sm {
+    inline-size: 32px;
+    block-size: 32px;
+    font-size: 12px;
+  }
+
+  &--md {
+    inline-size: 44px;
+    block-size: 44px;
+  }
+
+  &--lg {
+    inline-size: 52px;
+    block-size: 52px;
+    font-size: 17px;
+  }
+
+  &--xl {
+    inline-size: 88px;
+    block-size: 88px;
+    font-size: 26px;
+  }
+
+  &--ink {
+    background-color: var(--color-ink);
+    color: var(--color-surface);
+  }
+
+  &--clay {
+    background-color: #f2ded5;
+    color: #8c4a34;
+  }
+
+  &--sage {
+    background-color: #dcead9;
+    color: #3f6b42;
+  }
+
+  &--sky {
+    background-color: #dbe7f4;
+    color: #355b85;
+  }
+
+  &--sand {
+    background-color: #f1e8cf;
+    color: #7a6428;
+  }
+
+  &--lilac {
+    background-color: #e6e0f3;
+    color: #5a4a86;
+  }
+
+  &--rose {
+    background-color: #f3dde4;
+    color: #8a3c5a;
+  }
+}
+
+.avatar--sm .avatar__online {
+  inline-size: 9px;
+  block-size: 9px;
+}
+
+.avatar--lg .avatar__online {
+  inline-size: 13px;
+  block-size: 13px;
+}
+
+.avatar--xl .avatar__online {
+  inline-size: 16px;
+  block-size: 16px;
+  border-width: 3px;
+}

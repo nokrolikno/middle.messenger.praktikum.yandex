@@ -1,0 +1,13 @@
+<div class="field{{#if className}} {{className}}{{/if}}">
+  <label class="field__label" for="{{id}}">{{label}}</label>
+
+  <input
+    class="field__input"
+    id="{{id}}"
+    type="{{#if type}}{{type}}{{else}}text{{/if}}"
+    name="{{name}}"
+    value="{{value}}"
+    autocomplete="{{autocomplete}}"
+    {{#if required}}required{{/if}}
+  >
+</div>

@@ -1,0 +1,52 @@
+.landing {
+  &__container {
+    width: 75%;
+    margin: 0 auto;
+  }
+
+  &__hero {
+    position: relative;
+    width: 100%;
+    min-height: 1000px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  &__hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+  }
+
+  &__title {
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: 64px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  &__subtitle {
+    position: relative;
+    z-index: 2;
+    margin: 16px 0 0;
+    font-size: 20px;
+    color: #fff;
+    text-align: center;
+  }
+}

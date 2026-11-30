@@ -1,0 +1,14 @@
+<span
+  class="avatar{{#if size}} avatar--{{size}}{{/if}}{{#if color}} avatar--{{color}}{{/if}}{{#if className}} {{className}}{{/if}}"
+  aria-hidden="true"
+>
+  {{#if src}}
+    <img class="avatar__image" src="{{src}}" alt="">
+  {{else}}
+    <span class="avatar__initials">{{initials}}</span>
+  {{/if}}
+
+  {{#if online}}
+    <span class="avatar__online"></span>
+  {{/if}}
+</span>

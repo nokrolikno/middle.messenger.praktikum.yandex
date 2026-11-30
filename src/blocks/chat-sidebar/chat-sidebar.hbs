@@ -1,0 +1,32 @@
+<aside class="chat-sidebar{{#if className}} {{className}}{{/if}}">
+  <header class="chat-sidebar__header">
+    <a
+      class="chat-sidebar__profile-link"
+      href="#profile"
+      aria-label="Редактировать профиль"
+    >
+      {{> profile user=currentUser}}
+    </a>
+
+    {{> icon-button
+      className="chat-sidebar__edit"
+      href="/settings"
+      icon="edit"
+      label="Открыть настройки профиля"
+    }}
+  </header>
+
+  <form class="chat-sidebar__search" role="search">
+    {{> search placeholder="Поиск по чатам"}}
+  </form>
+
+  <nav class="chat-sidebar__nav" aria-label="Список чатов">
+    <ul class="chat-sidebar__list">
+      {{#each chats}}
+        <li class="chat-sidebar__item">
+          {{> chat-item}}
+        </li>
+      {{/each}}
+    </ul>
+  </nav>
+</aside>

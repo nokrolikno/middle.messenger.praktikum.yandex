@@ -1,0 +1,68 @@
+.icon {
+  display: block;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+
+  &--xs {
+    inline-size: 14px;
+    block-size: 14px;
+  }
+
+  &--sm {
+    inline-size: 16px;
+    block-size: 16px;
+  }
+
+  &--search {
+    -webkit-mask-image: url('./icons/search.svg');
+    mask-image: url('./icons/search.svg');
+  }
+
+  &--more {
+    -webkit-mask-image: url('./icons/more.svg');
+    mask-image: url('./icons/more.svg');
+  }
+
+  &--paperclip {
+    -webkit-mask-image: url('./icons/paperclip.svg');
+    mask-image: url('./icons/paperclip.svg');
+  }
+
+  &--send {
+    -webkit-mask-image: url('./icons/send.svg');
+    mask-image: url('./icons/send.svg');
+  }
+
+  &--smile {
+    -webkit-mask-image: url('./icons/smile.svg');
+    mask-image: url('./icons/smile.svg');
+  }
+
+  &--edit {
+    -webkit-mask-image: url('./icons/edit.svg');
+    mask-image: url('./icons/edit.svg');
+  }
+
+  &--checks {
+    -webkit-mask-image: url('./icons/checks.svg');
+    mask-image: url('./icons/checks.svg');
+  }
+
+  &--back {
+    -webkit-mask-image: url('./icons/back.svg');
+    mask-image: url('./icons/back.svg');
+  }
+
+  &--camera {
+    -webkit-mask-image: url('./icons/camera.svg');
+    mask-image: url('./icons/camera.svg');
+  }
+}

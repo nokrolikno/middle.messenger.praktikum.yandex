@@ -1,0 +1,30 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    color: var(--color-ink-soft);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  &__input {
+    inline-size: 100%;
+    min-block-size: 48px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background-color: var(--color-surface);
+    font-size: 15px;
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+
+    &:focus {
+      border-color: var(--color-ink);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(32, 32, 32, 0.08);
+    }
+  }
+}

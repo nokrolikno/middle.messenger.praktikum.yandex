@@ -1,0 +1,36 @@
+.messenger {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  block-size: 100vh;
+  block-size: 100dvh;
+  overflow: hidden;
+  background-color: var(--color-surface);
+
+  &__main {
+    display: grid;
+    min-inline-size: 0;
+    min-block-size: 0;
+
+    > * {
+      grid-area: 1 / 1;
+      min-inline-size: 0;
+      min-block-size: 0;
+    }
+
+    .profile-edit:target ~ .chat {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .messenger__sidebar {
+      display: none;
+    }
+  }
+}

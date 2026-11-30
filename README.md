@@ -74,7 +74,7 @@ npm run start
 
 ## Merge Request
 
-[MR первого спринта](https://github.com/nokrolikno/middle.messenger.praktikum.yandex/pull/1)
+[MR первого спринта](https://github.com/nokrolikno/middle.messenger.praktikum.yandex/pull/2)
 
 ## Прототипы экранов
 

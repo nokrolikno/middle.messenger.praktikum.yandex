@@ -1,0 +1,10 @@
+<header class="header{{#if className}} {{className}}{{/if}}">
+  <a class="header__logo-link" href="#" aria-label="Чё надо? — на главную">
+    {{> logo className="header__logo"}}
+  </a>
+
+  <div class="header__auth">
+    {{> button className="header__login" href="/login" text="Войти"}}
+    <a class="header__register" href="/registration">Нет аккаунта? Зарегистрироваться</a>
+  </div>
+</header>

@@ -1,0 +1,26 @@
+{
+  "name": "middle.messenger.praktikum.yandex",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "npm run build && npm run serve",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "serve": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/handlebars": "^4.0.40",
+    "@types/node": "^26.6.6",
+    "handlebars": "^4.7.10",
+    "sass": "^1.108.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10"
+  }
+}

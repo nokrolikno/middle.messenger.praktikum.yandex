@@ -1,0 +1,15 @@
+<div class="profile{{#if className}} {{className}}{{/if}}">
+  {{> avatar
+    className="profile__avatar"
+    size="lg"
+    src=user.avatar
+    initials=user.initials
+    color=user.color
+    online=user.online
+  }}
+
+  <div class="profile__info">
+    <span class="profile__name">{{user.name}}</span>
+    <span class="profile__status">{{user.status}}</span>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<label class="search{{#if className}} {{className}}{{/if}}">
+  {{> icon className="search__icon" name="search" size="sm"}}
+
+  <input
+    class="search__input"
+    type="search"
+    name="{{#if name}}{{name}}{{else}}search{{/if}}"
+    placeholder="{{#if placeholder}}{{placeholder}}{{else}}Поиск{{/if}}"
+    aria-label="{{#if placeholder}}{{placeholder}}{{else}}Поиск{{/if}}"
+    autocomplete="off"
+  >
+</label>

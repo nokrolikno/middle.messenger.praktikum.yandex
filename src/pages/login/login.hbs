@@ -1,0 +1,33 @@
+<main class="login">
+  {{#> floating-content className="login__card"}}
+    <form class="login__form" action="/messenger" method="get">
+      <h1 class="login__title">Вход</h1>
+
+      <label class="login__field">
+        <span class="login__label">Логин</span>
+        <input
+          class="login__input"
+          type="text"
+          name="login"
+          autocomplete="username"
+          required
+        >
+      </label>
+
+      <label class="login__field">
+        <span class="login__label">Пароль</span>
+        <input
+          class="login__input"
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          required
+        >
+      </label>
+
+      {{> button className="login__submit" type="submit" text="Войти"}}
+
+      <a class="login__register" href="/registration">Нет аккаунта?</a>
+    </form>
+  {{/floating-content}}
+</main>

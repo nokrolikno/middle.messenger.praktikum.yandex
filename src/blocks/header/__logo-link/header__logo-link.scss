@@ -1,0 +1,18 @@
+.header__logo-link {
+  display: inline-flex;
+  flex: none;
+  border-radius: 14px;
+  transition:
+    opacity var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    opacity: 0.82;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

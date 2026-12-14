@@ -1,0 +1,24 @@
+<div class="message{{#if own}} message--own{{/if}}">
+  {{#unless own}}
+    {{> avatar
+      className="message__avatar"
+      size="sm"
+      initials=initials
+      color=color
+    }}
+  {{/unless}}
+
+  <div class="message__content">
+    <div class="message__bubble">
+      <p class="message__text">{{text}}</p>
+
+      <span class="message__meta">
+        <time class="message__time">{{time}}</time>
+
+        {{#if own}}
+          {{> icon className="message__status" name="checks" size="xs"}}
+        {{/if}}
+      </span>
+    </div>
+  </div>
+</div>

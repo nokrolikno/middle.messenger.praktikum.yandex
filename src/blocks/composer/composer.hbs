@@ -1,0 +1,30 @@
+<form class="composer{{#if className}} {{className}}{{/if}}">
+  {{> icon-button
+    className="composer__attach"
+    icon="paperclip"
+    label="Прикрепить файл"
+  }}
+
+  <label class="composer__field">
+    <span class="visually-hidden">Сообщение</span>
+    <textarea
+      class="composer__input"
+      name="message"
+      rows="1"
+      placeholder="Сообщение…"
+    ></textarea>
+  </label>
+
+  {{> icon-button
+    className="composer__emoji"
+    icon="smile"
+    label="Вставить эмодзи"
+  }}
+
+  {{> icon-button
+    className="composer__send"
+    icon="send"
+    label="Отправить сообщение"
+    type="submit"
+  }}
+</form>

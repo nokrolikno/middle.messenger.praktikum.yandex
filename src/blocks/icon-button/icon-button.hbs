@@ -1,0 +1,19 @@
+{{#if href}}
+  <a
+    class="icon-button{{#if className}} {{className}}{{/if}}"
+    href="{{href}}"
+    aria-label="{{label}}"
+    {{#if title}}title="{{title}}"{{/if}}
+  >
+    {{> icon name=icon size="sm" className="icon-button__icon"}}
+  </a>
+{{else}}
+  <button
+    class="icon-button{{#if className}} {{className}}{{/if}}"
+    type="{{#if type}}{{type}}{{else}}button{{/if}}"
+    aria-label="{{label}}"
+    {{#if title}}title="{{title}}"{{/if}}
+  >
+    {{> icon name=icon size="sm" className="icon-button__icon"}}
+  </button>
+{{/if}}

@@ -29,6 +29,7 @@ import notFoundTemplate from './pages/not-found/not-found.hbs?raw';
 import internalErrorTemplate from './pages/internal-error/internal-error.hbs?raw';
 import { messengerMock } from './mocks/messenger';
 import { renderTemplate } from './utils/render';
+import './components';
 
 Handlebars.registerPartial('logo', logoPartial);
 Handlebars.registerPartial('header', headerPartial);

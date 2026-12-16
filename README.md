@@ -118,7 +118,9 @@ npm run start
 server/
   index.js  — production-сервер, раздающий собранный dist
 src/
-  blocks/   — переиспользуемые БЭМ-блоки и Handlebars-партиалы
+  core/       — базовый класс Block и регистрация компонентов
+  components/ — переиспользуемые компоненты (Button, Input, Form, Message и др.)
+  blocks/     — переиспользуемые БЭМ-блоки и Handlebars-партиалы
   pages/    — страницы и их шаблоны
   mocks/    — моковые данные
   utils/    — утилиты

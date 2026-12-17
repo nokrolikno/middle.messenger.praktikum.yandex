@@ -68,7 +68,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (width <= 480px) {
   .error-page {
     &__card {
       padding: 28px 20px;

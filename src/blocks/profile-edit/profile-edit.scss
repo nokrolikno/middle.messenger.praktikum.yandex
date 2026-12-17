@@ -47,7 +47,7 @@
     min-block-size: 0;
     padding: 32px clamp(16px, 4vw, 48px);
     overflow-y: auto;
-    scrollbar-color: rgba(32, 32, 32, 0.2) transparent;
+    scrollbar-color: rgb(32 32 32 / 20%) transparent;
     scrollbar-width: thin;
   }
 
@@ -173,7 +173,7 @@
   }
 }
 
-@media (max-width: 560px) {
+@media (width <= 560px) {
   .profile-edit {
     &__header {
       gap: 8px;

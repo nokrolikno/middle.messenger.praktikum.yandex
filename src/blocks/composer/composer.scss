@@ -23,7 +23,9 @@
     background-color: var(--color-canvas);
     font-size: 15px;
     line-height: 1.4;
+    overflow-y: auto;
     resize: none;
+    scrollbar-width: none;
     transition:
       border-color var(--duration-fast) var(--ease-out),
       background-color var(--duration-fast) var(--ease-out),
@@ -33,11 +35,15 @@
       color: var(--color-ink-soft);
     }
 
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
     &:focus {
       border-color: var(--color-ink);
       background-color: var(--color-surface);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(32, 32, 32, 0.06);
+      box-shadow: 0 0 0 3px rgb(32 32 32 / 6%);
     }
   }
 

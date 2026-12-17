@@ -1,5 +1,5 @@
-import { Block } from '../../core';
-import type { BlockOwnProps } from '../../core';
+import Block from '../../core/Block';
+import type { BlockOwnProps } from '../../core/Block';
 
 export interface IconProps extends BlockOwnProps {
   name?: string;

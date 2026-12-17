@@ -12,6 +12,7 @@ export interface ChildComponent {
 export interface BlockOwnProps {
   __children?: ChildComponent[];
   __refs?: Record<string, HTMLElement>;
+  __content?: string;
 }
 
 export default abstract class Block<Props extends BlockOwnProps = BlockOwnProps> {
@@ -37,6 +38,16 @@ export default abstract class Block<Props extends BlockOwnProps = BlockOwnProps>
     }
 
     return this.domElement;
+  }
+
+  public destroy(): void {
+    if (!this.domElement) {
+      return;
+    }
+
+    this.unmountComponent();
+    this.domElement.remove();
+    this.domElement = null;
   }
 
   public setProps(props: Partial<Props>): void {
@@ -79,7 +90,9 @@ export default abstract class Block<Props extends BlockOwnProps = BlockOwnProps>
   }
 
   private attachListeners(): void {
-    if (!this.domElement) {
+    const element = this.domElement;
+
+    if (!element) {
       return;
     }
 
@@ -87,13 +100,15 @@ export default abstract class Block<Props extends BlockOwnProps = BlockOwnProps>
       const eventCallback = this.events[eventName as keyof HTMLElementEventMap];
 
       if (typeof eventCallback === 'function') {
-        this.domElement.addEventListener(eventName, eventCallback as EventListener);
+        element.addEventListener(eventName, eventCallback as unknown as EventListener);
       }
     }
   }
 
   private removeListeners(): void {
-    if (!this.domElement) {
+    const element = this.domElement;
+
+    if (!element) {
       return;
     }
 
@@ -101,7 +116,7 @@ export default abstract class Block<Props extends BlockOwnProps = BlockOwnProps>
       const eventCallback = this.events[eventName as keyof HTMLElementEventMap];
 
       if (typeof eventCallback === 'function') {
-        this.domElement.removeEventListener(eventName, eventCallback as EventListener);
+        element.removeEventListener(eventName, eventCallback as unknown as EventListener);
       }
     }
   }
@@ -125,9 +140,7 @@ export default abstract class Block<Props extends BlockOwnProps = BlockOwnProps>
 
   private compile(): Element | null {
     const html = Handlebars.compile(this.template)(this.props);
-    const templateElement = document.createElement('template');
-    templateElement.innerHTML = html;
-    const fragment = templateElement.content;
+    const fragment = document.createRange().createContextualFragment(html);
 
     const childComponents = this.props.__children ?? [];
     this.children = childComponents.map((child) => child.component);
@@ -147,6 +160,6 @@ export default abstract class Block<Props extends BlockOwnProps = BlockOwnProps>
       defaultRefs,
     );
 
-    return templateElement.content.firstElementChild;
+    return fragment.firstElementChild;
   }
 }

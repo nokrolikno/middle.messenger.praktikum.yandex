@@ -1,5 +1,5 @@
-import { Block } from '../../core';
-import type { BlockOwnProps, EventListType } from '../../core';
+import Block from '../../core/Block';
+import type { BlockOwnProps, EventListType } from '../../core/Block';
 
 export interface ButtonProps extends BlockOwnProps {
   text?: string;

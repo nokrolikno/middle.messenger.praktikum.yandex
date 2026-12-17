@@ -17,24 +17,38 @@ export function registerComponent<Props extends BlockOwnProps>(
 
   Handlebars.registerHelper(
     Component.componentName,
-    function (options: HelperOptions): string {
-      const { hash, data } = options;
-      const root = data?.root as BlockOwnProps | undefined;
+    function (this: unknown, options: HelperOptions): string {
+      const parentRoot = options.data?.root as BlockOwnProps | undefined;
 
-      if (!root) {
+      if (!parentRoot) {
         throw new Error(
           `Can't render component ${Component.componentName} outside of a Block template`,
         );
       }
 
-      const component = new Component(hash as unknown as Props);
+      const hash = options.hash as Record<string, unknown> & { ref?: string };
+      let componentProps = { ...hash } as unknown as Props;
 
-      if ('ref' in hash) {
-        (root.__refs = root.__refs || {})[hash.ref as string] = component.element() as HTMLElement;
+      if (typeof options.fn === 'function') {
+        const slotRoot = { ...componentProps } as Props & BlockOwnProps;
+        const content = options.fn(this, {
+          data: { ...options.data, root: slotRoot },
+        });
+        componentProps = { ...slotRoot, __content: content } as Props;
       }
 
-      (root.__children = root.__children || []).push({
-        component,
+      const component = new Component(componentProps);
+
+      if ('ref' in hash) {
+        const element = component.element();
+
+        if (element && typeof hash.ref === 'string') {
+          (parentRoot.__refs = parentRoot.__refs || {})[hash.ref] = element as HTMLElement;
+        }
+      }
+
+      (parentRoot.__children = parentRoot.__children || []).push({
+        component: component as unknown as Block<BlockOwnProps>,
         embed(node: DocumentFragment): void {
           const placeholder = node.querySelector(`[${dataAttribute}]`);
 

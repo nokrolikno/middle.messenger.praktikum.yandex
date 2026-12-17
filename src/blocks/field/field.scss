@@ -24,7 +24,26 @@
     &:focus {
       border-color: var(--color-ink);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(32, 32, 32, 0.08);
+      box-shadow: 0 0 0 3px rgb(32 32 32 / 8%);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-error);
     }
   }
+
+  &__error {
+    display: block;
+    margin-block-start: 2px;
+    color: var(--color-error);
+    font-size: 12px;
+    line-height: 1.3;
+  }
+}
+
+.field__input[aria-invalid='true'],
+.login__input[aria-invalid='true'],
+.registration__input[aria-invalid='true'],
+.composer__input[aria-invalid='true'] {
+  border-color: var(--color-error);
 }

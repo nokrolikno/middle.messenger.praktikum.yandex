@@ -1,4 +1,6 @@
-export const messengerMock = {
+import type { MessengerMock } from '../models/messenger';
+
+export const messengerMock: MessengerMock = {
   currentUser: {
     name: 'Алексей Смирнов',
     firstName: 'Алексей',
@@ -6,7 +8,7 @@ export const messengerMock = {
     displayName: 'Алексей',
     login: 'alexey',
     email: 'alexey@example.com',
-    phone: '+7 (999) 123-45-67',
+    phone: '+79991234567',
     initials: 'АС',
     color: 'ink',
     status: 'В сети',
@@ -15,6 +17,7 @@ export const messengerMock = {
 
   chats: [
     {
+      id: 'maria',
       name: 'Мария Ковалёва',
       initials: 'МК',
       color: 'sage',
@@ -22,9 +25,49 @@ export const messengerMock = {
       time: '12:04',
       unread: 0,
       online: true,
-      active: true,
+      messages: [
+        {
+          text: 'Привет! Как продвигается макет?',
+          time: '11:47',
+          own: false,
+          initials: 'МК',
+          color: 'sage',
+        },
+        {
+          text: 'Привет! Почти закончил — осталось собрать экран мессенджера.',
+          time: '11:49',
+          own: true,
+        },
+        {
+          text: 'Класс, очень жду. Покажешь сегодня?',
+          time: '11:52',
+          own: false,
+          initials: 'МК',
+          color: 'sage',
+        },
+        {
+          text: 'Да, после обеда скину ссылку. Можно будет оставить комментарии прямо в макете.',
+          time: '11:56',
+          own: true,
+        },
+        {
+          text: 'Договорились. Я как раз освобожусь к трём.',
+          time: '12:01',
+          own: false,
+          initials: 'МК',
+          color: 'sage',
+        },
+        {
+          text: 'Тогда до встречи в пятницу :)',
+          time: '12:04',
+          own: false,
+          initials: 'МК',
+          color: 'sage',
+        },
+      ],
     },
     {
+      id: 'design',
       name: 'Команда дизайна',
       initials: 'КД',
       color: 'sky',
@@ -32,8 +75,44 @@ export const messengerMock = {
       time: '11:42',
       unread: 3,
       online: false,
+      messages: [
+        {
+          text: 'Коллеги, макет главной готов к ревью',
+          time: '11:15',
+          own: false,
+          initials: 'ИО',
+          color: 'sky',
+        },
+        {
+          text: 'Открываю, спасибо!',
+          time: '11:20',
+          own: true,
+        },
+        {
+          text: 'Шапку бы сделать повыше, как думаете?',
+          time: '11:26',
+          own: false,
+          initials: 'ОБ',
+          color: 'lilac',
+        },
+        {
+          text: 'Согласен, добавлю отступы',
+          time: '11:31',
+          own: false,
+          initials: 'ИО',
+          color: 'sky',
+        },
+        {
+          text: 'Макет уже в фигме, ссылку скинул в чат',
+          time: '11:42',
+          own: false,
+          initials: 'ИО',
+          color: 'sky',
+        },
+      ],
     },
     {
+      id: 'dmitry',
       name: 'Дмитрий Орлов',
       initials: 'ДО',
       color: 'clay',
@@ -41,8 +120,30 @@ export const messengerMock = {
       time: '10:15',
       unread: 0,
       online: false,
+      messages: [
+        {
+          text: 'Привет! Скинь, пожалуйста, описание проекта',
+          time: '09:58',
+          own: false,
+          initials: 'ДО',
+          color: 'clay',
+        },
+        {
+          text: 'Привет! Отправил на почту, проверь',
+          time: '10:06',
+          own: true,
+        },
+        {
+          text: 'Спасибо, посмотрю вечером',
+          time: '10:15',
+          own: false,
+          initials: 'ДО',
+          color: 'clay',
+        },
+      ],
     },
     {
+      id: 'anna',
       name: 'Анна Белова',
       initials: 'АБ',
       color: 'rose',
@@ -50,8 +151,35 @@ export const messengerMock = {
       time: 'Вчера',
       unread: 1,
       online: false,
+      messages: [
+        {
+          text: 'Не забудь про документы для договора',
+          time: '16:20',
+          own: false,
+          initials: 'АБ',
+          color: 'rose',
+        },
+        {
+          text: 'Помню, сегодня не успею',
+          time: '16:24',
+          own: true,
+        },
+        {
+          text: 'Хорошо, главное до пятницы',
+          time: '16:27',
+          own: false,
+          initials: 'АБ',
+          color: 'rose',
+        },
+        {
+          text: 'Отправлю документы завтра',
+          time: '16:30',
+          own: true,
+        },
+      ],
     },
     {
+      id: 'family',
       name: 'Родители',
       initials: 'Р',
       color: 'sand',
@@ -59,8 +187,42 @@ export const messengerMock = {
       time: 'Вчера',
       unread: 0,
       online: false,
+      messages: [
+        {
+          text: 'Сынок, как дела? Давно не звонил',
+          time: '19:02',
+          own: false,
+          initials: 'М',
+          color: 'sand',
+        },
+        {
+          text: 'Привет, мам! Всё хорошо, много работы',
+          time: '19:14',
+          own: true,
+        },
+        {
+          text: 'Не забудь про выходные на даче',
+          time: '19:15',
+          own: false,
+          initials: 'П',
+          color: 'clay',
+        },
+        {
+          text: 'Помню, приеду в субботу',
+          time: '19:20',
+          own: true,
+        },
+        {
+          text: 'Позвони, когда сможешь',
+          time: '19:25',
+          own: false,
+          initials: 'М',
+          color: 'sand',
+        },
+      ],
     },
     {
+      id: 'books',
       name: 'Книжный клуб',
       initials: 'КК',
       color: 'lilac',
@@ -68,55 +230,27 @@ export const messengerMock = {
       time: 'Пн',
       unread: 0,
       online: false,
-    },
-  ],
-
-  activeChat: {
-    name: 'Мария Ковалёва',
-    initials: 'МК',
-    color: 'sage',
-    status: 'в сети',
-    online: true,
-  },
-
-  messages: [
-    {
-      text: 'Привет! Как продвигается макет?',
-      time: '11:47',
-      own: false,
-      initials: 'МК',
-      color: 'sage',
-    },
-    {
-      text: 'Привет! Почти закончил — осталось собрать экран мессенджера.',
-      time: '11:49',
-      own: true,
-    },
-    {
-      text: 'Класс, очень жду. Покажешь сегодня?',
-      time: '11:52',
-      own: false,
-      initials: 'МК',
-      color: 'sage',
-    },
-    {
-      text: 'Да, после обеда скину ссылку. Можно будет оставить комментарии прямо в макете.',
-      time: '11:56',
-      own: true,
-    },
-    {
-      text: 'Договорились. Я как раз освобожусь к трём.',
-      time: '12:01',
-      own: false,
-      initials: 'МК',
-      color: 'sage',
-    },
-    {
-      text: 'Тогда до встречи в пятницу :)',
-      time: '12:04',
-      own: false,
-      initials: 'МК',
-      color: 'sage',
+      messages: [
+        {
+          text: 'Напоминаю: в среду обсуждаем «Мастера и Маргариту»',
+          time: '13:05',
+          own: false,
+          initials: 'О',
+          color: 'lilac',
+        },
+        {
+          text: 'А где встречаемся?',
+          time: '13:12',
+          own: true,
+        },
+        {
+          text: 'В этот раз собираемся у меня',
+          time: '13:15',
+          own: false,
+          initials: 'О',
+          color: 'lilac',
+        },
+      ],
     },
   ],
 };

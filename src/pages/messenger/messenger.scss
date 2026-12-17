@@ -22,11 +22,11 @@
     }
   }
 
-  @media (max-width: 1024px) {
+  @media (width <= 1024px) {
     grid-template-columns: 300px minmax(0, 1fr);
   }
 
-  @media (max-width: 720px) {
+  @media (width <= 720px) {
     grid-template-columns: minmax(0, 1fr);
 
     .messenger__sidebar {

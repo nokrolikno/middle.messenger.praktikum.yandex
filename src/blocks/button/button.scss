@@ -7,14 +7,14 @@
   border: 0;
   border-radius: var(--radius-pill);
   background-color: var(--color-ink);
-  color: #ffffff;
+  color: #fff;
   font-size: 18px;
   font-weight: 600;
   line-height: 1;
   text-align: center;
   white-space: nowrap;
   user-select: none;
-  box-shadow: 0 6px 16px rgba(32, 32, 32, 0.16);
+  box-shadow: 0 6px 16px rgb(32 32 32 / 16%);
   transition:
     background-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out),
@@ -22,12 +22,12 @@
 
   &:hover {
     background-color: #3a3a3a;
-    box-shadow: 0 10px 22px rgba(32, 32, 32, 0.22);
+    box-shadow: 0 10px 22px rgb(32 32 32 / 22%);
     transform: translateY(-1px);
   }
 
   &:active {
-    box-shadow: 0 4px 10px rgba(32, 32, 32, 0.18);
+    box-shadow: 0 4px 10px rgb(32 32 32 / 18%);
     transform: translateY(0);
   }
 

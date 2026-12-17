@@ -7,20 +7,29 @@
     "start": "npm run build && npm run serve",
     "dev": "vite",
     "build": "tsc && vite build",
-    "serve": "node server/index.js"
+    "serve": "node --env-file-if-exists=.env server/index.js",
+    "lint:ts": "tsc --noEmit",
+    "lint:eslint": "eslint .",
+    "lint:stylelint": "stylelint \"src/**/*.scss\"",
+    "lint": "npm run lint:ts && npm run lint:eslint && npm run lint:stylelint"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.9"
   },
   "devDependencies": {
-    "@types/handlebars": "^4.0.40",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.6",
-    "handlebars": "^4.7.10",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "postcss": "^8.5.35",
     "sass": "^1.108.2",
-    "typescript": "~7.0.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.76.0",
     "vite": "^8.3.6"
   },
   "dependencies": {
-    "dotenv": "^18.0.10"
+    "handlebars": "^4.7.10"
   }
 }
